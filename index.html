@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="BinaryFetch — A fully customizable, self-healing CLI system information tool for Windows. 34 modules, 400+ config options, written in C++.">
-    <meta name="keywords" content="BinaryFetch, CLI, system info, Windows, C++, neofetch, customizable, open source">
-    <meta property="og:title" content="BinaryFetch | CLI System Info Tool for Windows">
+        content="BinaryFetch v1.8 — A fully customizable CLI system information tool for Windows written in C++. Features JSONC config, Bitsmooth Lite palette, Sixel image/GIF/video rendering, and automatic default recovery.">
+    <meta name="keywords"
+        content="BinaryFetch, CLI, system info, Windows, C++, Sixel, JSONC, customizable, open source, winget">
+    <meta property="og:title" content="BinaryFetch v1.8 | Customizable CLI System Info Tool for Windows">
     <meta property="og:description"
-        content="An advanced Windows system information fetcher — self-healing, modular, and infinitely customizable.">
-    <title>BinaryFetch | CLI System Info Tool for Windows</title>
+        content="An advanced Windows system information fetcher written in C++ — modular architecture, live Sixel media rendering, and two-file customization.">
+    <title>BinaryFetch v1.8 | CLI System Info Tool for Windows</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,8 +26,27 @@
 <body class="locked">
 
     <!-- ================================================================
-     INTRO SPLASH ANIMATION
-================================================================ -->
+         SITE MEDIA & ART SIZE DEFAULTS (Edit paths & percentages here)
+         When the user enables Image, Video, GIF, or ASCII Art in the
+         interactive config editor, index.html looks for these files and
+         applies these default size percentages.
+    ================================================================ -->
+    <script id="bf-media-config" type="application/json">
+    {
+        "asciiPath": "BF_ascii_art.txt",
+        "imagePath": "BF_image.png",
+        "videoPath": "BF_video.mp4",
+        "gifPath": "BF_gif.gif",
+        "asciiSizePercentage": 100,
+        "imageSizePercentage": 47,
+        "videoSizePercentage": 100,
+        "gifSizePercentage": 100
+    }
+    </script>
+
+    <!-- ================================================================
+         INTRO SPLASH ANIMATION (Preserved)
+    ================================================================ -->
     <div id="splash">
         <div class="splash-inner">
             <div class="splash-cmd" id="splashCmd">
@@ -43,26 +63,27 @@
 
     <div class="page" id="page">
 
-        <!-- Animated orb background -->
+        <!-- Animated orb background (Bitsmooth Lite tones) -->
         <div class="bg-mesh" aria-hidden="true">
             <span></span><span></span><span></span>
         </div>
 
         <!-- ================================================================
-     NAVIGATION
-================================================================ -->
+             NAVIGATION
+        ================================================================ -->
         <nav id="nav" role="navigation" aria-label="Main navigation">
-            <a href="index.html" class="nav-logo">BinaryFetch</a>
+            <a href="#home" class="nav-logo">BinaryFetch <span class="nav-ver">v1.8</span></a>
             <ul class="nav-links" id="navLinks" role="list">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#preview">Preview</a></li>
-                <li><a href="#install">Install</a></li>
+                <li><a href="#studio">Live Studio</a></li>
+                <li><a href="#features">Highlights</a></li>
+                <li><a href="#customization">Reference</a></li>
                 <li><a href="#modules">Modules</a></li>
+                <li><a href="#install">Install</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><a href="https://github.com/BinaryFetch-CLI/BinaryFetch" target="_blank" rel="noopener">GitHub</a>
                 </li>
-                <li><a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases/tag/v1.3" class="nav-cta"
-                        id="navDownloadBtn">⬇ Download</a></li>
+                <li><a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases" target="_blank" rel="noopener"
+                        class="nav-cta" id="navDownloadBtn">⬇ Download v1.8</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -70,13 +91,13 @@
         </nav>
 
         <!-- ================================================================
-     HERO
-================================================================ -->
-        <section class="hero" id="home">
+             HERO + ANIMATED TERMINAL PREVIEW (Preserved)
+        ================================================================ -->
+        <section class="hero" id="home" tabindex="-1">
             <div class="hero-inner">
                 <div class="hero-badge">
                     <span class="dot"></span>
-                    v1.3 · Open Source · Windows CLI
+                    v1.8 · Open Source · Windows CLI · Bitsmooth Lite
                 </div>
 
                 <h1>
@@ -86,24 +107,33 @@
 
                 <p class="hero-sub">
                     An advanced Windows system information fetcher written in C++ —
-                    featuring <strong>self-healing configuration</strong>, modular architecture,
-                    compact &amp; detailed modes, and extreme customization.
+                    featuring <strong>two-file JSONC customization</strong>, Sixel image, GIF &amp; video rendering,
+                    custom truecolor palettes, and automatic missing-file recovery.
                 </p>
 
                 <div class="hero-ctas">
-                    <a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases/tag/v1.3" class="btn btn-primary"
-                        id="heroDownloadBtn">
+                    <button type="button" class="winget-pill" id="copyWingetBtn" title="Copy winget command">
+                        <span class="winget-prompt">&gt;</span>
+                        <code>winget install BinaryFetch</code>
+                        <span class="winget-copy" id="wingetCopyLabel">Copy</span>
+                    </button>
+                    <a href="#studio" class="btn btn-primary" id="heroStudioBtn">
+                        <span>🎛️</span>
+                        <span>Customize Live</span>
+                    </a>
+                    <a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases" target="_blank" rel="noopener"
+                        class="btn btn-secondary" id="heroDownloadBtn">
                         <span>⬇</span>
-                        <span>Download v1.3</span>
+                        <span>Download v1.8</span>
                     </a>
                     <a href="https://github.com/BinaryFetch-CLI/BinaryFetch" target="_blank" rel="noopener"
                         class="btn btn-secondary" id="heroGithubBtn">
                         <span>⭐</span>
-                        <span>Star on GitHub</span>
+                        <span>GitHub</span>
                     </a>
                 </div>
 
-                <!-- Animated terminal -->
+                <!-- Animated terminal (Kept intact, position adjusted in Hero) -->
                 <div class="hero-terminal terminal" id="heroTerminal" aria-label="BinaryFetch terminal preview">
                     <div class="titlebar">
                         <div class="titlebar-left">
@@ -111,13 +141,13 @@
                             <span>BinaryFetch — Windows PowerShell</span>
                         </div>
                         <div class="win-btns">
-                            <button aria-label="Minimize"><svg viewBox="0 0 10 10">
+                            <button type="button" aria-label="Minimize"><svg viewBox="0 0 10 10">
                                     <rect x="0" y="4.5" width="10" height="1" fill="currentColor" />
                                 </svg></button>
-                            <button aria-label="Maximize"><svg viewBox="0 0 10 10">
+                            <button type="button" aria-label="Maximize"><svg viewBox="0 0 10 10">
                                     <rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" />
                                 </svg></button>
-                            <button class="close" aria-label="Close"><svg viewBox="0 0 10 10">
+                            <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 10 10">
                                     <path d="M0.5 0.5L9.5 9.5M9.5 0.5L0.5 9.5" stroke="currentColor"
                                         stroke-width="1.1" />
                                 </svg></button>
@@ -230,372 +260,622 @@
         </section>
 
         <!-- ================================================================
-     STATS BAR
-================================================================ -->
+             STATS BAR
+        ================================================================ -->
         <div class="stats-bar" aria-label="Project statistics">
             <div class="stats-grid">
                 <div class="stat-item reveal">
-                    <span class="stat-number" data-target="34" id="stat0">0</span>
-                    <span class="stat-label">Modules</span>
+                    <span class="stat-number" data-target="27" id="stat0">0</span>
+                    <span class="stat-label">C++ Core Classes</span>
                 </div>
-                <div class="stat-item reveal" style="transition-delay:0.1s">
-                    <span class="stat-number" data-target="158" id="stat1">0</span>
-                    <span class="stat-label">Functions</span>
+                <div class="stat-item reveal" style="transition-delay:0.08s">
+                    <span class="stat-number" data-target="4" id="stat1">0</span>
+                    <span class="stat-label">Visual Art Modes</span>
                 </div>
-                <div class="stat-item reveal" style="transition-delay:0.2s">
+                <div class="stat-item reveal" style="transition-delay:0.16s">
                     <span class="stat-number" data-target="400" id="stat2">0</span>
                     <span class="stat-label">Config Options</span>
                 </div>
-                <div class="stat-item reveal" style="transition-delay:0.3s">
-                    <span class="stat-number"
-                        style="-webkit-text-fill-color:unset;background:none;color:var(--green)">∞</span>
-                    <span class="stat-label">Customization</span>
+                <div class="stat-item reveal" style="transition-delay:0.24s">
+                    <span class="stat-number" data-target="2" id="stat3">0</span>
+                    <span class="stat-label">Editable Files</span>
                 </div>
             </div>
         </div>
 
         <!-- ================================================================
-     PREVIEW SHOWCASE
-================================================================ -->
-        <section class="section showcase" id="preview">
-            <div class="container">
-                <!-- Main focused 3D tilt preview card -->
-                <div class="showcase-preview-hero reveal">
-                    <div class="tilt-wrap" id="tiltWrap">
-                        <div class="tilt-card" id="tiltCard">
-                            <div class="tilt-card-inner">
-                                <img src="Previews/preview.jpg" alt="BinaryFetch Solune Preview" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Information details below the preview image -->
-                <div class="showcase-info-bottom reveal" style="transition-delay:0.15s">
-                    <div class="showcase-header">
-                        <div class="section-tag">Live Preview</div>
-                        <h2 class="section-title">
-                            Built for Windows.<br>
-                            <span class="grad">Built to last.</span>
-                        </h2>
-                        <p class="showcase-desc">BinaryFetch displays your full system snapshot in the terminal — CPU,
-                            GPU, RAM, Disk, Network, Audio, Battery, and more — all in one beautifully formatted,
-                            color-coded output.</p>
-                        <p class="showcase-subdesc">Every element is individually toggle-able and color-configurable
-                            through a single JSON file. No restart, no recompile.</p>
-                    </div>
-
-                    <div class="showcase-features-grid">
-                        <ul class="check-list">
-                            <li><span class="icon">✓</span>Compact &amp; Expanded display modes</li>
-                            <li><span class="icon">✓</span>Multi-GPU &amp; multi-monitor detection</li>
-                            <li><span class="icon">✓</span>14+ ANSI color codes per module</li>
-                        </ul>
-                        <ul class="check-list">
-                            <li><span class="icon">✓</span>Predictive disk read/write performance</li>
-                            <li><span class="icon">✓</span>Zero network calls — fully offline</li>
-                            <li><span class="icon">✓</span>Self-healing: missing files auto-recreated</li>
-                        </ul>
-                    </div>
-
-                    <div class="showcase-cta">
-                        <a href="#install" class="btn btn-primary" id="installLinkBtn">
-                            <span>🚀</span>
-                            <span>Get Started</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-     WHY BINARYFETCH
-================================================================ -->
-        <section class="section why-section" id="features">
-            <div class="container" style="position:relative;">
-                <div class="why-glow" aria-hidden="true"></div>
-
-                <div class="reveal">
-                    <span class="why-eyebrow"><span class="dot"></span>WHY BINARYFETCH</span>
-                    <h2 class="why-title"><span class="dim">Key features of</span> <span
-                            class="brand">BinaryFetch</span></h2>
-                    <p class="why-lede">Every architectural decision is made with reliability first — so you can
-                        customize freely without fear.</p>
-                </div>
-
-                <div class="why-grid">
-                    <div class="why-card c-sky reveal" style="transition-delay:0.05s">
-                        <div class="icon-chip">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M12 3 5 6v5c0 4.6 3 8.2 7 10 4-1.8 7-5.4 7-10V6l-7-3Z" />
-                                <path d="M9.5 12l2 2 3.5-3.5" />
-                            </svg>
-                        </div>
-                        <h3>Self-Healing Engine</h3>
-                        <p>Deleted <code>BinaryArt.txt</code>? Config missing? BinaryFetch auto-recreates everything
-                            from bundled defaults. The program <b>never crashes</b> due to missing user files.</p>
-                    </div>
-
-                    <div class="why-card c-green reveal" style="transition-delay:0.1s">
-                        <div class="icon-chip">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M4 8a2 2 0 0 1 2-2h3a2 2 0 0 0 2-2 2 2 0 1 1 2 2 2 2 0 0 0 2 2h3a2 2 0 0 1 2 2v3a2 2 0 0 0-2 2 2 2 0 1 0 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2 2 2 0 1 0-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2 2 2 0 1 0-2-2Z" />
-                            </svg>
-                        </div>
-                        <h3>Module-Per-Domain</h3>
-                        <p>34 independent classes, 158 functions, zero coupling. Each system category is its own sealed
-                            module — no orchestration spaghetti, no hidden dependencies.</p>
-                    </div>
-
-                    <div class="why-card c-gold reveal" style="transition-delay:0.15s">
-                        <div class="icon-chip">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="9" />
-                                <circle cx="12" cy="8.5" r="1.4" fill="currentColor" stroke="none" />
-                                <circle cx="15.5" cy="12" r="1.4" fill="currentColor" stroke="none" />
-                                <circle cx="9" cy="13" r="1.4" fill="currentColor" stroke="none" />
-                                <path
-                                    d="M12 21a2 2 0 0 1-2-2c0-.6.3-1 .6-1.4.3-.4.5-.7.5-1.1a1.5 1.5 0 0 0-1.5-1.5H9a4 4 0 1 1 0-8" />
-                            </svg>
-                        </div>
-                        <h3>Extreme Customization</h3>
-                        <p>300+ individual JSON settings. Toggle any module, set per-character ANSI colors in your ASCII
-                            art, choose compact or detailed view — all without touching a line of C++.</p>
-                    </div>
-
-                    <div class="why-card c-orange reveal" style="transition-delay:0.2s">
-                        <div class="icon-chip">
-                            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                                <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
-                            </svg>
-                        </div>
-                        <h3>Always First-Run Ready</h3>
-                        <p>No setup wizard, no installer prompts. Extract and run. BinaryFetch bootstraps itself
-                            completely on first launch, with sensible defaults already in place.</p>
-                    </div>
-
-                    <div class="why-card c-sky reveal" style="transition-delay:0.25s">
-                        <div class="icon-chip">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="12" rx="2" />
-                                <path d="M8 20h8M12 16v4" />
-                                <path d="M7 9l2.5 2.5L7 14M12.5 14h4" />
-                            </svg>
-                        </div>
-                        <h3>Deep Hardware Visibility</h3>
-                        <p>Reads CPU/GPU/RAM/Disk/Network/Audio/Battery. Detects all connected monitors, all GPUs
-                            simultaneously. Even predicts disk read/write speeds before the OS reports them.</p>
-                    </div>
-
-                    <div class="why-card c-green reveal" style="transition-delay:0.3s">
-                        <div class="icon-chip">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="9" />
-                                <path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" />
-                            </svg>
-                        </div>
-                        <h3>Community Shareable</h3>
-                        <p>Your config is just two files — JSON + ASCII art. Zip them up and share your exact setup with
-                            anyone in the community. No databases, no profiles, no accounts.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-     INSTALLATION
-================================================================ -->
-        <section class="section" id="install" style="background: rgba(0,0,0,0.25);">
-            <div class="container">
-                <div class="section-header reveal">
-                    <div class="section-tag">Installation</div>
-                    <h2 class="section-title">Up and running in <span class="grad">60 seconds.</span></h2>
-                    <p class="section-desc">No package manager, no admin install. Just download the release, place it
-                        anywhere, and run it.</p>
-                </div>
-
-                <div class="install-steps reveal">
-                    <div class="install-step">
-                        <div class="step-num">1</div>
-                        <h3>Download</h3>
-                        <p>Grab <code style="color:var(--cyan);font-family:var(--mono)">BinaryFetch.exe</code> from the
-                            GitHub Releases page.</p>
-                    </div>
-                    <div class="install-step">
-                        <div class="step-num">2</div>
-                        <h3>Place &amp; Run</h3>
-                        <p>Put it in any folder. Open a terminal in that directory and execute the binary.</p>
-                    </div>
-                    <div class="install-step">
-                        <div class="step-num">3</div>
-                        <h3>Customize</h3>
-                        <p>Edit the two auto-generated files at <code
-                                style="color:var(--orange);font-family:var(--mono)">C:\Users\Public\BinaryFetch\</code>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="install-code-block reveal" style="transition-delay:0.2s">
-                    <div class="code-bar">
-                        <span class="code-dot r"></span>
-                        <span class="code-dot a"></span>
-                        <span class="code-dot g"></span>
-                        <span class="code-label">PowerShell — First Run</span>
-                    </div>
-                    <pre class="code-body"><span class="cmt"># Navigate to the folder where you placed BinaryFetch.exe</span>
-<span class="fn">cd</span> <span class="pth">C:\Tools\BinaryFetch</span>
-
-<span class="cmt"># Run BinaryFetch</span>
-<span class="fn">.\BinaryFetch.exe</span>
-
-<span class="cmt"># On first run, config files are auto-created here:</span>
-<span class="cmt">#   C:\Users\Public\BinaryFetch\BinaryFetch_Config.json</span>
-<span class="cmt">#   C:\Users\Public\BinaryFetch\BinaryArt.txt</span>
-
-<span class="cmt"># Customize colors in BinaryArt.txt using $1–$14 tokens:</span>
-<span class="val">$1</span>⠀⣿⣿⣿⣿  <span class="cmt"># $1 = Red, $2 = Green, $3 = Yellow...</span>
-<span class="val">$2</span>⠀⣿⣿⣿⣿<span class="val">$3</span>⣿⣿⣿⣿  <span class="cmt"># Mix colors mid-line</span></pre>
-                </div>
-
-                <div class="path-pill reveal" style="transition-delay:0.3s">
-                    📁 Config location: <strong>C:\Users\Public\BinaryFetch\</strong>
-                </div>
-
-                <div style="margin-top:2.5rem;text-align:center;" class="reveal" style="transition-delay:0.4s">
-                    <a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases/tag/v1.3" class="btn btn-primary"
-                        id="installDownloadBtn">
-                        <span>⬇</span>
-                        <span>Download BinaryFetch.exe</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-     CUSTOMIZATION
-================================================================ -->
-        <section class="section" id="customization">
-            <div class="container">
-                <div class="section-header reveal">
-                    <div class="section-tag">Customization</div>
-                    <h2 class="section-title">Two files. <span class="grad">Infinite looks.</span></h2>
-                    <p class="section-desc">Everything you can change lives in two plain-text files. No IDE required.
+             INTERACTIVE LIVE STUDIO (ONLY EDITOR + TERMINAL SIDE BY SIDE)
+             + Slim top quick-controls bar for all 5 tests
+        ================================================================ -->
+        <section class="section studio-section" id="studio" tabindex="-1">
+            <div class="studio-container">
+                <div class="studio-header reveal">
+                    <div class="section-tag">Interactive Customization Studio</div>
+                    <h2 class="section-title">
+                        Edit the config. <span class="grad">Watch the terminal react.</span>
+                    </h2>
+                    <p class="section-desc">
+                        Edit <code>BinaryFetch_Config.jsonc</code> or <code>BinaryArt.txt</code> on the left and watch
+                        your changes apply live in the terminal on the right — or pick one of the 5 quick tests below.
                     </p>
+
+                    <div class="walkthrough-nav" role="tablist" aria-label="Interactive customization tests">
+                        <button type="button" class="wt-pill active" data-step="1">1 · Files &amp; Recovery</button>
+                        <button type="button" class="wt-pill" data-step="2">2 · Photo / Video / GIF / ASCII</button>
+                        <button type="button" class="wt-pill" data-step="3">3 · Truecolor Palette</button>
+                        <button type="button" class="wt-pill" data-step="4">4 · Section Order &amp; Schema</button>
+                        <button type="button" class="wt-pill" data-step="5">5 · UTF-8 &amp; Emoji Control</button>
+                    </div>
                 </div>
 
-                <div class="custom-grid">
-                    <div class="reveal">
-                        <div class="section-tag" style="margin-bottom:1rem">🎨 ANSI Color Codes</div>
-                        <div class="color-table-wrap">
-                            <table class="color-table" aria-label="ANSI color code reference">
-                                <thead>
-                                    <tr>
-                                        <th>Token</th>
-                                        <th>Color</th>
-                                        <th>Token</th>
-                                        <th>Color</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><span class="code-token">$1</span></td>
-                                        <td><span class="color-swatch" style="background:#e74c3c"></span>Red</td>
-                                        <td><span class="code-token">$8</span></td>
-                                        <td><span class="color-swatch" style="background:#ff5f57"></span>Bright Red</td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="code-token">$2</span></td>
-                                        <td><span class="color-swatch" style="background:#2ecc71"></span>Green</td>
-                                        <td><span class="code-token">$9</span></td>
-                                        <td><span class="color-swatch" style="background:#28c840"></span>Bright Green
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="code-token">$3</span></td>
-                                        <td><span class="color-swatch" style="background:#f1c40f"></span>Yellow</td>
-                                        <td><span class="code-token">$10</span></td>
-                                        <td><span class="color-swatch" style="background:#febc2e"></span>Bright Yellow
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="code-token">$4</span></td>
-                                        <td><span class="color-swatch" style="background:#3498db"></span>Blue</td>
-                                        <td><span class="code-token">$11</span></td>
-                                        <td><span class="color-swatch" style="background:#4a9eff"></span>Bright Blue
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="code-token">$5</span></td>
-                                        <td><span class="color-swatch" style="background:#9b59b6"></span>Magenta</td>
-                                        <td><span class="code-token">$12</span></td>
-                                        <td><span class="color-swatch" style="background:#c678dd"></span>Bright Magenta
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="code-token">$6</span></td>
-                                        <td><span class="color-swatch" style="background:#00bcd4"></span>Cyan</td>
-                                        <td><span class="code-token">$13</span></td>
-                                        <td><span class="color-swatch" style="background:#00d4ff"></span>Bright Cyan
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><span class="code-token">$7</span></td>
-                                        <td><span class="color-swatch" style="background:#bdc3c7"></span>White</td>
-                                        <td><span class="code-token">$14</span></td>
-                                        <td><span class="color-swatch" style="background:#ffffff"></span>Bright White
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2"></td>
-                                        <td><span class="code-token">$15</span></td>
-                                        <td>Reset</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                <!-- Slim 1-bar quick controls for whichever test pill is active -->
+                <div class="studio-quick-bar reveal" id="studioQuickBar">
+                    <div class="quick-pane active" data-step="1">
+                        <span class="quick-label">Test 01 · Config Lifecycle:</span>
+                        <button type="button" class="wt-btn wt-btn-danger" id="testDeleteConfigBtn">🗑 Delete Config
+                            &amp; Re-run</button>
+                        <button type="button" class="wt-btn" data-load-step="1">↺ Load Default Config</button>
+                        <span class="quick-hint">Missing <code>.jsonc</code> &amp; <code>.json</code> triggers default
+                            extraction on next run.</span>
                     </div>
 
-                    <div class="custom-info reveal" style="transition-delay:0.15s">
-                        <h3>Only 2 files to master</h3>
-                        <p>All user customization lives under <code
-                                style="color:var(--orange);font-family:var(--mono)">C:\Users\Public\BinaryFetch\</code>
-                            — editable in any text editor.</p>
-
-                        <div class="file-pill">
-                            <span class="file-pill-icon">🎭</span>
-                            <div>
-                                <div class="file-pill-name">BinaryArt.txt</div>
-                                <div class="file-pill-desc">ASCII art with per-character color codes ($1–$15)</div>
-                            </div>
+                    <div class="quick-pane" data-step="2">
+                        <span class="quick-label">Test 02 · Visual Mode:</span>
+                        <div class="art-mode-btns" role="group" aria-label="Switch art visualization mode">
+                            <button type="button" class="art-mode-btn active" data-art-mode="ascii">ASCII Art</button>
+                            <button type="button" class="art-mode-btn" data-art-mode="image">Photo</button>
+                            <button type="button" class="art-mode-btn" data-art-mode="gif">GIF Live</button>
+                            <button type="button" class="art-mode-btn" data-art-mode="video">Video MP4</button>
                         </div>
-                        <div class="file-pill">
-                            <span class="file-pill-icon">⚙️</span>
-                            <div>
-                                <div class="file-pill-name">BinaryFetch_Config.json</div>
-                                <div class="file-pill-desc">Module enable/disable, colors, display modes — 300+ settings
+                        <label class="quick-slider" for="artSizeSlider">
+                            <span>Size: <strong id="artSizeReadout">100%</strong></span>
+                            <input type="range" id="artSizeSlider" min="25" max="150" value="100" step="1">
+                        </label>
+                        <span class="media-source-label">Target: <code
+                                id="activeMediaPathLabel">BF_ascii_art.txt</code></span>
+                        <label class="wt-btn wt-btn-sm upload-btn">
+                            📁 Local File
+                            <input type="file" id="customMediaUpload" accept="image/*,video/*" hidden>
+                        </label>
+                    </div>
+
+                    <div class="quick-pane" data-step="3">
+                        <span class="quick-label">Test 03 · Palette Presets:</span>
+                        <button type="button" class="wt-btn preset-btn" data-palette="bitsmooth">Bitsmooth Lite</button>
+                        <button type="button" class="wt-btn preset-btn" data-palette="sunset">Sunset Coral</button>
+                        <button type="button" class="wt-btn preset-btn" data-palette="mint">Mint Frost</button>
+                        <button type="button" class="wt-btn preset-btn" data-palette="mono">Mono Slate</button>
+                        <span class="quick-hint">Supports <code>#RRGGBB</code>, <code>"R, G, B"</code>, raw ANSI &amp;
+                            <code>RESET</code>.</span>
+                    </div>
+
+                    <div class="quick-pane" data-step="4">
+                        <span class="quick-label">Test 04 · Layout &amp; Schema:</span>
+                        <button type="button" class="wt-btn" id="shuffleOrderBtn">⇅ Swap CPU / GPU Order</button>
+                        <button type="button" class="wt-btn" id="toggleGpuCommentBtn">// Toggle GPU Line</button>
+                        <button type="button" class="wt-btn" id="customPrefixBtn">✎ Custom Prefix (~&gt;)</button>
+                        <span class="quick-hint">Comment lines with <code>//</code> in <code>section_order</code> to
+                            disable modules.</span>
+                    </div>
+
+                    <div class="quick-pane" data-step="5">
+                        <span class="quick-label">Test 05 · Emoji Control:</span>
+                        <button type="button" class="wt-btn" data-emoji-preset="color">🎨 Color Emoji</button>
+                        <button type="button" class="wt-btn" data-emoji-preset="text">🔤 Text Glyph (U+FE0E)</button>
+                        <button type="button" class="wt-btn" data-emoji-preset="off">🚫 Disable Emoji</button>
+                        <span class="quick-hint">Global <code>emoji</code> control for UTF-8 labels &amp;
+                            prefixes.</span>
+                    </div>
+                </div>
+
+                <!-- ONLY TWO COLUMNS: EDITOR (LEFT) + TERMINAL (RIGHT) -->
+                <div class="studio-layout reveal" id="studioLayout">
+                    <div class="workbench-grid" id="studioWorkbench">
+
+                        <!-- THE ONE CONFIG / ART EDITOR -->
+                        <div class="editor-panel" aria-label="Interactive BinaryFetch config editor">
+                            <div class="panel-bar">
+                                <div class="editor-tabs" role="tablist" aria-label="Config files">
+                                    <button type="button" class="ed-tab active" id="tabConfigJsonc" role="tab"
+                                        aria-selected="true" data-file="jsonc">
+                                        <span class="ed-dot"></span>BinaryFetch_Config.jsonc
+                                    </button>
+                                    <button type="button" class="ed-tab" id="tabBinaryArt" role="tab"
+                                        aria-selected="false" data-file="art">
+                                        <span class="ed-dot art"></span>BinaryArt.txt
+                                    </button>
+                                </div>
+                                <div class="editor-actions">
+                                    <span class="parse-status ok" id="parseStatus">Valid JSONC</span>
+                                    <button type="button" class="mini-action" id="resetEditorBtn"
+                                        title="Restore default BinaryFetch_Config.jsonc">Reset</button>
+                                </div>
+                            </div>
+
+                            <div class="editor-path-bar">
+                                <span>📁 C:\Users\Public\BinaryFetch\<strong
+                                        id="activeFileName">BinaryFetch_Config.jsonc</strong></span>
+                                <span class="editor-hint">Live edits apply instantly</span>
+                            </div>
+
+                            <div class="editor-body-wrap" id="editorBodyWrap">
+                                <div class="line-numbers" id="editorLineNumbers" aria-hidden="true">1</div>
+                                <textarea id="configEditor" class="code-textarea" spellcheck="false"
+                                    aria-label="Edit BinaryFetch_Config.jsonc or BinaryArt.txt"></textarea>
+                            </div>
+
+                            <!-- Simulated missing-file overlay when config is deleted in Test 1 -->
+                            <div class="deleted-overlay" id="deletedOverlay" hidden>
+                                <div class="deleted-card">
+                                    <div class="deleted-icon">⚠</div>
+                                    <h4>BinaryFetch_Config.jsonc deleted</h4>
+                                    <p>The file does not exist in <code>C:\Users\Public\BinaryFetch\</code>.</p>
+                                    <p class="deleted-sub">Run <code>binaryfetch</code> in the terminal beside you
+                                        (or click below) to regenerate the default <code>.jsonc</code> from the
+                                        embedded EXE resource.</p>
+                                    <button type="button" class="wt-btn wt-btn-primary" id="regenerateNowBtn">
+                                        ▶ Run <code>binaryfetch</code> to Regenerate
+                                    </button>
                                 </div>
                             </div>
                         </div>
 
-                        <p style="margin-top:1.5rem">Use <span class="code-token">$n</span> anywhere in <code
-                                style="font-family:var(--mono);color:var(--cyan)">BinaryArt.txt</code> to switch ANSI
-                            color mid-line. Mix and match for vivid, multi-color ASCII art with zero effort.</p>
+                        <!-- THE ONE LIVE INTERACTIVE TERMINAL -->
+                        <div class="studio-terminal terminal" id="studioTerminal"
+                            aria-label="Live BinaryFetch output terminal">
+                            <div class="titlebar">
+                                <div class="titlebar-left">
+                                    <span class="win-icon"><i></i><i></i><i></i><i></i></span>
+                                    <span>Windows Terminal 1.22 — binaryfetch</span>
+                                </div>
+                                <div class="studio-term-badges">
+                                    <span class="prio-badge" id="studioArtBadge">ART: Ascii_Art</span>
+                                    <span class="prio-badge muted" id="studioSizeBadge">100%</span>
+                                </div>
+                            </div>
+
+                            <div class="studio-term-body" id="studioTermBody">
+                                <div class="studio-log" id="studioTermLog">
+                                    <div class="prompt">
+                                        <span class="path">PS C:\Users\Public\BinaryFetch</span><span
+                                            class="arrow">&gt;</span> <span class="cmd-txt">binaryfetch</span>
+                                    </div>
+                                </div>
+
+                                <!-- Live rendered BinaryFetch output (Art + Main Preview Info) -->
+                                <div class="studio-fetch-output" id="studioFetchOutput">
+                                    <div class="studio-art-col" id="studioArtCol">
+                                        <div class="studio-art-stage" id="studioArtStage">
+                                            <!-- ASCII art container -->
+                                            <pre class="studio-ascii" id="studioAsciiOut"></pre>
+                                            <!-- Sixel Image / GIF / Video canvas & media host -->
+                                            <div class="studio-sixel-wrap" id="studioSixelWrap" hidden>
+                                                <canvas id="studioSixelCanvas" class="studio-sixel-canvas"></canvas>
+                                                <img id="studioImgSource" alt="" hidden>
+                                                <video id="studioVideoSource" muted playsinline loop hidden></video>
+                                                <div class="sixel-caption" id="sixelCaption"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="studio-info-col" id="studioInfoCol">
+                                        <!-- Dynamically rendered from live JSONC config -->
+                                    </div>
+                                </div>
+
+                                <!-- Interactive Mini Command Line inside the Terminal -->
+                                <form class="studio-cli-form" id="studioCliForm" autocomplete="off">
+                                    <label for="studioCliInput" class="prompt cli-prompt">
+                                        <span class="path">PS C:\Users\Public\BinaryFetch</span><span
+                                            class="arrow">&gt;</span>
+                                    </label>
+                                    <input type="text" id="studioCliInput" class="cli-input"
+                                        placeholder="Type: binaryfetch, del config, ascii, image, video, gif, clear..."
+                                        aria-label="Run simulated BinaryFetch terminal command">
+                                    <button type="submit" class="cli-run-btn">Run</button>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             5-STEP CUSTOMIZATION WALKTHROUGH GUIDE (Moved out of side rail)
+        ================================================================ -->
+        <section class="section walkthrough-section" id="walkthrough" tabindex="-1">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-tag">5-Step Walkthrough Guide</div>
+                    <h2 class="section-title">How BinaryFetch <span class="grad">customization works.</span></h2>
+                    <p class="section-desc">Each guide explains a core feature from the v1.8 release and lets you jump
+                        straight into the Live Studio above to test it yourself.</p>
+                </div>
+
+                <div class="walkthrough-grid" id="walkthroughSteps">
+
+                    <!-- STEP 1 -->
+                    <article class="wt-step reveal" id="wt-step-1" data-step="1">
+                        <div class="wt-step-badge">Guide 01 · Config Lifecycle</div>
+                        <h3>Only 2 Files &amp; Automatic Regeneration</h3>
+                        <p>
+                            All customization lives in <code>C:\Users\Public\BinaryFetch\</code> inside two plain
+                            files: <code>BinaryFetch_Config.jsonc</code> (preferred, supports <code>//</code>
+                            comments) and <code>BinaryArt.txt</code>.
+                        </p>
+                        <div class="wt-callout">
+                            <strong>How missing-file recovery works:</strong>
+                            <ol>
+                                <li>If both <code>.jsonc</code> and legacy <code>.json</code> exist, <code>.jsonc</code>
+                                    wins.</li>
+                                <li>If only <code>.json</code> exists, it is loaded as-is without overwriting.</li>
+                                <li>If neither exists — or you delete the folder — BinaryFetch extracts its embedded
+                                    default <code>.jsonc</code> on the next run.</li>
+                            </ol>
+                        </div>
+                        <p class="wt-note">
+                            In v1.8, the installer clears old <code>C:\Users\Public\BinaryFetch</code> files
+                            automatically to prevent legacy conflicts. Back up your config before upgrading.
+                        </p>
+                        <div class="wt-actions">
+                            <button type="button" class="wt-btn wt-btn-primary" data-jump-step="1">▲ Test in
+                                Studio</button>
+                        </div>
+                    </article>
+
+                    <!-- STEP 2 -->
+                    <article class="wt-step reveal" id="wt-step-2" data-step="2" style="transition-delay:0.06s">
+                        <div class="wt-step-badge">Guide 02 · Visual Media &amp; Priority</div>
+                        <h3>Image, Video, GIF &amp; Colored ASCII Art</h3>
+                        <p>
+                            The <code>art</code> block renders media beside your specs via Sixel in Windows Terminal
+                            1.22+. <strong>Only one type renders at a time</strong> using strict priority:
+                        </p>
+                        <div class="priority-chain" aria-label="Art rendering priority">
+                            <span class="prio-node p-video">Video</span>
+                            <span class="prio-sep">&gt;</span>
+                            <span class="prio-node p-gif">Gif</span>
+                            <span class="prio-sep">&gt;</span>
+                            <span class="prio-node p-image">Image</span>
+                            <span class="prio-sep">&gt;</span>
+                            <span class="prio-node p-ascii">Ascii Art</span>
+                        </div>
+                        <div class="wt-callout">
+                            <strong>ASCII Color Tokens (<code>$1</code>–<code>$15</code>) &amp; Paths:</strong>
+                            Switch to <code>BinaryArt.txt</code> and try <code>$2⠀⣿⣿⣿$3⣿⣿⣿$1⣿⣿⣿</code>.
+                            Windows paths in JSONC require <code>\\</code> or <code>/</code>. Resize any mode using
+                            <code>image_size_percentage</code>.
+                        </div>
+                        <div class="wt-actions">
+                            <button type="button" class="wt-btn wt-btn-primary" data-jump-step="2">▲ Test Media
+                                Modes</button>
+                        </div>
+                    </article>
+
+                    <!-- STEP 3 -->
+                    <article class="wt-step reveal" id="wt-step-3" data-step="3" style="transition-delay:0.12s">
+                        <div class="wt-step-badge">Guide 03 · Bitsmooth Lite &amp; Colors</div>
+                        <h3>Fully Custom Truecolor Palette</h3>
+                        <p>
+                            Every color in BinaryFetch comes from the top-level <code>colors</code> object — zero
+                            hardcoded names in C++. Ships with <strong>Bitsmooth Lite</strong>, a softened pastel
+                            palette built for long terminal sessions.
+                        </p>
+                        <ul class="wt-mini-list">
+                            <li><code>"#RRGGBB"</code> — 24-bit Hex truecolor</li>
+                            <li><code>"R, G, B"</code> — Plain RGB values (e.g. <code>"107, 119, 122"</code>)</li>
+                            <li><code>"\u001b[38;2;R;G;Bm"</code> — Raw ANSI escape sequence</li>
+                            <li><code>"RESET"</code> — Special terminal reset token</li>
+                        </ul>
+                        <div class="wt-actions">
+                            <button type="button" class="wt-btn wt-btn-primary" data-jump-step="3">▲ Test
+                                Palettes</button>
+                        </div>
+                    </article>
+
+                    <!-- STEP 4 -->
+                    <article class="wt-step reveal" id="wt-step-4" data-step="4" style="transition-delay:0.16s">
+                        <div class="wt-step-badge">Guide 04 · Layout &amp; Module Schema</div>
+                        <h3>Reorder &amp; Toggle Sections via <code>section_order</code></h3>
+                        <p>
+                            Control the exact top-to-bottom order of every compact and detailed module using
+                            <code>section_order</code>. Reorder lines to move rows, or prefix any entry with
+                            <code>//</code> to disable that section cleanly without deleting its config block.
+                        </p>
+                        <div class="wt-callout">
+                            <strong>Predictable 2-part schema:</strong> Every field uses
+                            <code>label: { prefix, prefix_color, text, color, suffix, suffix_color }</code> and
+                            <code>value: { prefix, prefix_color, color, suffix, suffix_color }</code>.
+                        </div>
+                        <div class="wt-actions">
+                            <button type="button" class="wt-btn wt-btn-primary" data-jump-step="4">▲ Test Section
+                                Order</button>
+                        </div>
+                    </article>
+
+                    <!-- STEP 5 -->
+                    <article class="wt-step reveal" id="wt-step-5" data-step="5" style="transition-delay:0.2s">
+                        <div class="wt-step-badge">Guide 05 · UTF-8 &amp; Emoji Control</div>
+                        <h3>Global UTF-8 &amp; Emoji Presentation</h3>
+                        <p>
+                            BinaryFetch supports UTF-8 across labels, prefixes, and strings. Control glyph
+                            presentation globally with the <code>emoji</code> object:
+                        </p>
+                        <ul class="wt-mini-list">
+                            <li><code>"enabled": false</code> — strips emoji-eligible glyphs &amp; selectors cleanly
+                            </li>
+                            <li><code>"style": "color"</code> — appends U+FE0F (rich color emoji)</li>
+                            <li><code>"style": "text"</code> — appends U+FE0E (flat text glyph)</li>
+                            <li><code>"style": "auto"</code> — returns original UTF-8 string untouched</li>
+                        </ul>
+                        <div class="wt-actions">
+                            <button type="button" class="wt-btn wt-btn-primary" data-jump-step="5">▲ Test Emoji
+                                Modes</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             HIGHLIGHTS / WHY BINARYFETCH (v1.8 README)
+        ================================================================ -->
+        <section class="section why-section" id="features" tabindex="-1">
+            <div class="container" style="position:relative;">
+                <div class="why-glow" aria-hidden="true"></div>
+
+                <div class="reveal">
+                    <span class="why-eyebrow"><span class="dot"></span>WHAT'S IN v1.8</span>
+                    <h2 class="why-title"><span class="dim">Built for speed,</span> <span class="brand">customizable
+                            to the byte.</span></h2>
+                    <p class="why-lede">Every architectural change in v1.6–v1.8 focuses on visual clarity, safe
+                        defaults, and total user control through plain-text config files.</p>
+                </div>
+
+                <div class="why-grid">
+                    <div class="why-card c-cyan reveal" style="transition-delay:0.04s">
+                        <div class="icon-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="2" />
+                                <circle cx="8.5" cy="9.5" r="1.5" />
+                                <path d="m21 15-5-5L5 20" />
+                            </svg>
+                        </div>
+                        <h3>Image, GIF &amp; Video via Sixel</h3>
+                        <p>Render photos, live GIFs (exit with <code>Ctrl + C</code>), and native H.264 MP4 videos
+                            decoded via Windows Media Foundation directly inside Windows Terminal 1.22+.</p>
+                    </div>
+
+                    <div class="why-card c-green reveal" style="transition-delay:0.08s">
+                        <div class="icon-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 3a9 9 0 0 1 0 18" />
+                                <circle cx="12" cy="9" r="1.5" fill="currentColor" stroke="none" />
+                                <circle cx="15" cy="13" r="1.5" fill="currentColor" stroke="none" />
+                            </svg>
+                        </div>
+                        <h3>Ordered Dithering &amp; PNG Crop</h3>
+                        <p>Ordered dithering delivers smooth gradients on skies and skin tones, transparent PNGs crop to
+                            their visible edge, and video fades in once cleanly at launch.</p>
+                    </div>
+
+                    <div class="why-card c-purple reveal" style="transition-delay:0.12s">
+                        <div class="icon-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M12 2a10 10 0 1 0 10 10H12V2Z" />
+                                <path d="M12 2a10 10 0 0 1 10 10" />
+                            </svg>
+                        </div>
+                        <h3>Bitsmooth Lite &amp; Truecolor</h3>
+                        <p>Zero hardcoded color names. Define unlimited custom keys in <code>colors</code> using Hex
+                            (<code>#RRGGBB</code>), plain <code>R,G,B</code>, raw ANSI escapes, or <code>RESET</code>.
+                        </p>
+                    </div>
+
+                    <div class="why-card c-amber reveal" style="transition-delay:0.16s">
+                        <div class="icon-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                                <path d="M14 2v6h6M9 15l2 2 4-4" />
+                            </svg>
+                        </div>
+                        <h3>Automatic Default Recovery</h3>
+                        <p>Delete <code>BinaryFetch_Config.jsonc</code> or <code>BinaryArt.txt</code> anytime —
+                            BinaryFetch extracts fresh defaults on the next launch and never overwrites existing files.
+                        </p>
+                    </div>
+
+                    <div class="why-card c-blue reveal" style="transition-delay:0.2s">
+                        <div class="icon-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M4 6h16M4 12h16M4 18h10" />
+                            </svg>
+                        </div>
+                        <h3>Full <code>section_order</code> Control</h3>
+                        <p>Reorder compact and detailed modules in one array, or comment lines out with
+                            <code>//</code> in <code>.jsonc</code> to disable sections without deleting settings.
+                        </p>
+                    </div>
+
+                    <div class="why-card c-orange reveal" style="transition-delay:0.24s">
+                        <div class="icon-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
+                            </svg>
+                        </div>
+                        <h3>UTF-8 &amp; Emoji Control</h3>
+                        <p>Use UTF-8 and emoji anywhere in labels or prefixes, and choose <code>"auto"</code>,
+                            <code>"color"</code> (U+FE0F), <code>"text"</code> (U+FE0E), or strip them completely.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             CUSTOMIZATION REFERENCE (2 Files, $1-$15 Tokens, Colors, Schema)
+        ================================================================ -->
+        <section class="section" id="customization" tabindex="-1">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Customization Reference</div>
+                    <h2 class="section-title">Two files. <span class="grad">Predictable structure.</span></h2>
+                    <p class="section-desc">Everything lives in <code>C:\Users\Public\BinaryFetch\</code>. Supports
+                        <code>.jsonc</code> (with comments) and legacy <code>.json</code> side by side.
+                    </p>
+                </div>
+
+                <div class="custom-grid">
+                    <!-- Left: $1-$15 Table -->
+                    <div class="reveal">
+                        <div class="section-tag" style="margin-bottom:1rem">🎨 BinaryArt.txt Color Tokens ($1–$15)</div>
+                        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ansi-table-caption">
+                            <table class="color-table" aria-label="ANSI color code reference">
+                                <caption id="ansi-table-caption" class="sr-only">ANSI color tokens $1 through $15 for
+                                    BinaryArt.txt</caption>
+                                <thead>
+                                    <tr>
+                                        <th>Token</th>
+                                        <th>Color &amp; ANSI</th>
+                                        <th>Token</th>
+                                        <th>Color &amp; ANSI</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th><span class="code-token">$1</span></th>
+                                        <td><span class="color-swatch" style="background:#f2726b"></span>Red
+                                            <code>\033[31m</code>
+                                        </td>
+                                        <td><span class="code-token">$8</span></td>
+                                        <td><span class="color-swatch" style="background:#f8a39d"></span>Bright Red
+                                            <code>\033[91m</code>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><span class="code-token">$2</span></th>
+                                        <td><span class="color-swatch" style="background:#3ecf8e"></span>Green
+                                            <code>\033[32m</code>
+                                        </td>
+                                        <td><span class="code-token">$9</span></td>
+                                        <td><span class="color-swatch" style="background:#7ee2b8"></span>Bright Green
+                                            <code>\033[92m</code>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><span class="code-token">$3</span></th>
+                                        <td><span class="color-swatch" style="background:#f2c063"></span>Yellow
+                                            <code>\033[33m</code>
+                                        </td>
+                                        <td><span class="code-token">$10</span></td>
+                                        <td><span class="color-swatch" style="background:#f6d68e"></span>Bright Yellow
+                                            <code>\033[93m</code>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><span class="code-token">$4</span></th>
+                                        <td><span class="color-swatch" style="background:#60a5fa"></span>Blue
+                                            <code>\033[34m</code>
+                                        </td>
+                                        <td><span class="code-token">$11</span></td>
+                                        <td><span class="color-swatch" style="background:#93c5fd"></span>Bright Blue
+                                            <code>\033[94m</code>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><span class="code-token">$5</span></th>
+                                        <td><span class="color-swatch" style="background:#c084fc"></span>Magenta
+                                            <code>\033[35m</code>
+                                        </td>
+                                        <td><span class="code-token">$12</span></td>
+                                        <td><span class="color-swatch" style="background:#d8b4fe"></span>Bright Magenta
+                                            <code>\033[95m</code>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><span class="code-token">$6</span></th>
+                                        <td><span class="color-swatch" style="background:#5eead4"></span>Cyan
+                                            <code>\033[36m</code>
+                                        </td>
+                                        <td><span class="code-token">$13</span></td>
+                                        <td><span class="color-swatch" style="background:#99f6e4"></span>Bright Cyan
+                                            <code>\033[96m</code>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><span class="code-token">$7</span></th>
+                                        <td><span class="color-swatch" style="background:#e5e7eb"></span>White
+                                            <code>\033[37m</code>
+                                        </td>
+                                        <td><span class="code-token">$14</span></td>
+                                        <td><span class="color-swatch" style="background:#f9fafb"></span>Bright White
+                                            <code>\033[97m</code>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><span class="code-token">$15</span></th>
+                                        <td colspan="3">Reset to terminal default (<code>\033[0m</code>)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
 
                         <div class="install-code-block" style="margin-top:1.5rem">
                             <div class="code-bar">
                                 <span class="code-dot r"></span><span class="code-dot a"></span><span
                                     class="code-dot g"></span>
-                                <span class="code-label">BinaryArt.txt example</span>
+                                <span class="code-label">BinaryArt.txt — Single &amp; Multi-color Lines</span>
                             </div>
-                            <pre class="code-body" style="font-size:0.78rem;line-height:1.7"><span class="val">$2</span>⠀⣿⣿⣿⣿⣿⣿⣿⣿  <span class="cmt">← Full line green</span>
-<span class="val">$2</span>⠀⣿⣿⣿<span class="val">$3</span>⣿⣿⣿<span class="val">$1</span>⣿⣿  <span class="cmt">← Green → Yellow → Red</span>
-⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿  <span class="cmt">← Default terminal color</span></pre>
+                            <pre class="code-body" style="font-size:0.8rem;line-height:1.75"><span class="val">$1</span>⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿  <span class="cmt">// Entire line red</span>
+<span class="val">$2</span>⠀⣿⣿⣿⣿⣿⣿<span class="val">$3</span>⣿⣿⣿⣿⣿⣿<span class="val">$1</span>⣿⣿⣿⣿  <span class="cmt">// Green → Yellow → Red</span>
+⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿  <span class="cmt">// Default terminal foreground</span></pre>
+                        </div>
+                    </div>
+
+                    <!-- Right: Files, JSONC Resolution & Schema -->
+                    <div class="custom-info reveal" style="transition-delay:0.15s">
+                        <h3>JSON / JSONC Resolution &amp; Schema</h3>
+                        <p>BinaryFetch checks <code>C:\Users\Public\BinaryFetch\</code> fresh on every launch and never
+                            overwrites an existing config file.</p>
+
+                        <div class="file-pill">
+                            <span class="file-pill-icon">🎭</span>
+                            <div>
+                                <div class="file-pill-name">BinaryArt.txt</div>
+                                <div class="file-pill-desc">User ASCII/Braille art — copy, paste, and color with
+                                    <code>$1</code>–<code>$15</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="file-pill">
+                            <span class="file-pill-icon">⚙️</span>
+                            <div>
+                                <div class="file-pill-name">BinaryFetch_Config.jsonc</div>
+                                <div class="file-pill-desc">Preferred format (allows <code>//</code> comments). Legacy
+                                    <code>.json</code> stays supported.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="schema-card">
+                            <h4>Config Schema Pattern</h4>
+                            <p>Every field or sub-value is built from just two uniform objects:</p>
+                            <pre class="code-body schema-pre"><span class="fn">label</span>: { prefix, prefix_color, text, color, suffix, suffix_color }
+<span class="fn">value</span>: { prefix, prefix_color, color, suffix, suffix_color }
+
+<span class="cmt">// Section-level controls: enabled, sections, labels, prefixes, colors</span>
+<span class="cmt">// Alias fallbacks: item → |-> / ~ / #   |   header → #- / >>~</span></pre>
                         </div>
                     </div>
                 </div>
@@ -603,203 +883,241 @@
         </section>
 
         <!-- ================================================================
-     MODULES GRID
-================================================================ -->
-        <section class="section" id="modules" style="background:rgba(0,0,0,0.2)">
+             MODULES EXPLORER (Compact, Detailed & 27 C++ Classes)
+        ================================================================ -->
+        <section class="section" id="modules" tabindex="-1" style="background:rgba(0,0,0,0.2)">
             <div class="container">
                 <div class="section-header reveal">
-                    <div class="section-tag">Modules</div>
-                    <h2 class="section-title">34 modules. <span class="grad">All independent.</span></h2>
-                    <p class="section-desc">Toggle any module on or off from JSON. Each has its own color settings and
-                        granular sub-controls.</p>
+                    <div class="section-tag">Modules &amp; Architecture</div>
+                    <h2 class="section-title">Compact, Detailed &amp; <span class="grad">27 C++ Classes.</span></h2>
+                    <p class="section-desc">Toggle or reorder any module from <code>section_order</code>. Each module
+                        exposes granular sub-fields you can label, prefix, and color independently.</p>
                 </div>
 
                 <div class="modules-tabs reveal" role="tablist" aria-label="Module categories">
-                    <button class="tab-btn active" data-tab="core" role="tab" id="tabCore" aria-selected="true">📊 Core
-                        (12)</button>
-                    <button class="tab-btn" data-tab="detail" role="tab" id="tabDetail" aria-selected="false">🔍
-                        Detailed (12)</button>
+                    <button type="button" class="tab-btn active" data-tab="core" role="tab" id="tabCore"
+                        aria-selected="true">📊 Compact Modules (12)</button>
+                    <button type="button" class="tab-btn" data-tab="detail" role="tab" id="tabDetail"
+                        aria-selected="false">🔍 Detailed Modules (12)</button>
+                    <button type="button" class="tab-btn" data-tab="classes" role="tab" id="tabClasses"
+                        aria-selected="false">🧱 C++ Classes (27)</button>
                 </div>
 
                 <div class="modules-grid" id="modulesGrid" aria-live="polite">
-                    <!-- Core modules -->
+                    <!-- Compact modules (from README) -->
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 01</span>
-                        <h4>Header Module</h4>
-                        <p>System banner and logo display — the first thing you see on every run.</p>
+                        <span class="module-num">COMPACT · 01</span>
+                        <h4>Header Settings</h4>
+                        <p>Banner title and top divider line (<code>~&gt;&gt; BinaryFetch</code>) rendered at the top of
+                            output.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 02</span>
-                        <h4>Compact Time</h4>
-                        <p>Real-time clock display with day, date, week number, and leap year status.</p>
+                        <span class="module-num">COMPACT · 02</span>
+                        <h4>Date / Time</h4>
+                        <p>Hour, Minute, Second, Day, MonthName, MonthNum, Year, WeekNum, DayName, LeapYear.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 03</span>
-                        <h4>Compact OS</h4>
-                        <p>OS name, build, architecture, and uptime — the essential system fingerprint.</p>
+                        <span class="module-num">COMPACT · 03</span>
+                        <h4>Operating System</h4>
+                        <p>Name, Build, Architecture, and live Uptime fingerprint.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 04</span>
-                        <h4>Compact CPU</h4>
-                        <p>Processor name, core count, thread count, and current clock speed.</p>
+                        <span class="module-num">COMPACT · 04</span>
+                        <h4>Processor (CPU)</h4>
+                        <p>Name, Cores, Threads, and current Clock speed.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 05</span>
-                        <h4>Compact GPU</h4>
-                        <p>Graphics card overview — name, VRAM, usage percent, and frequency.</p>
+                        <span class="module-num">COMPACT · 05</span>
+                        <h4>Graphics Card (GPU)</h4>
+                        <p>Name, Usage percentage, VRAM capacity, and Frequency.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 06</span>
-                        <h4>Compact Screen</h4>
-                        <p>Display info: native resolution, refresh rate, scale percent, and upscale status.</p>
+                        <span class="module-num">COMPACT · 06</span>
+                        <h4>Display Monitor</h4>
+                        <p>Index, Name, Resolution, Scale, Upscale status, and RefreshRate across all monitors.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 07</span>
-                        <h4>Compact Memory</h4>
-                        <p>RAM usage summary — total, free, and used percentage at a glance.</p>
+                        <span class="module-num">COMPACT · 07</span>
+                        <h4>System Memory</h4>
+                        <p>Total, Free, and UsedPercent RAM summary at a glance.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 08</span>
-                        <h4>Compact Audio</h4>
-                        <p>Active input and output audio device with current status flags.</p>
+                        <span class="module-num">COMPACT · 08</span>
+                        <h4>Audio Devices</h4>
+                        <p>InputName, InputStatus, OutputName, and OutputStatus.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 09</span>
-                        <h4>Compact Performance</h4>
-                        <p>CPU, GPU, RAM, and Disk utilization — all four at once in compact form.</p>
+                        <span class="module-num">COMPACT · 09</span>
+                        <h4>Resource Usage</h4>
+                        <p>Real-time CPU, GPU, RAM, and Disk utilization percentages on one line.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 10</span>
-                        <h4>Compact User</h4>
-                        <p>Username, domain, and admin status for the current session.</p>
+                        <span class="module-num">COMPACT · 10</span>
+                        <h4>User Account</h4>
+                        <p>Username, Domain, and UserType (Admin / Standard).</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 11</span>
-                        <h4>Compact Network</h4>
-                        <p>Connected network name, type (WiFi/Ethernet), and local IP address.</p>
+                        <span class="module-num">COMPACT · 11</span>
+                        <h4>Network Connection</h4>
+                        <p>Connected adapter Name, Type (Ethernet/WiFi), and IP address.</p>
                     </div>
                     <div class="module-card show" data-group="core">
-                        <span class="module-num">CORE · 12</span>
-                        <h4>Compact Disk</h4>
-                        <p>Storage usage summary across all detected drives with capacity data.</p>
+                        <span class="module-num">COMPACT · 12</span>
+                        <h4>Disk Storage</h4>
+                        <p>DriveLetter, UsedPercent, and Capacity across all mounted volumes.</p>
                     </div>
 
-                    <!-- Detailed modules -->
+                    <!-- Detailed modules (from README) -->
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            01</span>
+                        <span class="module-num detail">DETAIL · 01</span>
                         <h4>Detailed Memory</h4>
-                        <p>In-depth RAM analysis including module type, capacity, and speed per slot.</p>
+                        <p>Total, Free, UsedPercent, ModuleCap, ModuleType, and ModuleSpeed per RAM slot.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            02</span>
+                        <span class="module-num detail">DETAIL · 02</span>
                         <h4>Detailed Storage</h4>
-                        <p>Per-drive info: used/total space, filesystem, read/write speed, and storage type.</p>
+                        <p>DriveLetter, StorageType, UsedSpace, TotalSpace, UsedPercent, FileSystem, ExtStatus,
+                            ReadSpeed, WriteSpeed, SerialNumber, PredictedRead, PredictedWrite.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            03</span>
-                        <h4>Network Info</h4>
-                        <p>Full network details: public IP, MAC address, locale, upload and download speeds.</p>
+                        <span class="module-num detail">DETAIL · 03</span>
+                        <h4>Detailed Network</h4>
+                        <p>Name, Type, LocalIP, PublicIP, Locale, MAC, UploadSpeed, DownloadSpeed.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            04</span>
-                        <h4>Dummy Network Info</h4>
-                        <p>Fallback display for when no network connection is detected — graceful degradation.</p>
+                        <span class="module-num detail">DETAIL · 04</span>
+                        <h4>DummyNetwork Fallback</h4>
+                        <p>Name, Type, LocalIP, ReadSpeed, WriteSpeed when no active adapter is online.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            05</span>
-                        <h4>OS Info</h4>
-                        <p>Extended OS details: kernel version, install date, serial number, and architecture.</p>
+                        <span class="module-num detail">DETAIL · 05</span>
+                        <h4>Detailed OS</h4>
+                        <p>Name, Build, Architecture, Kernel, Uptime, InstallDate, Serial.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            06</span>
-                        <h4>CPU Info</h4>
-                        <p>Full processor specs — base speed, virtualization, L1/L2/L3 cache, sockets.</p>
+                        <span class="module-num detail">DETAIL · 06</span>
+                        <h4>Detailed CPU</h4>
+                        <p>Brand, Utilization, CurrentSpeed, BaseSpeed, Cores, LogicalProcs, Sockets, Virtualization,
+                            L1/L2/L3 Cache.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            07</span>
-                        <h4>GPU Info</h4>
-                        <p>Graphics card deep dive: vendor, driver version, temperature, and core count.</p>
+                        <span class="module-num detail">DETAIL · 07</span>
+                        <h4>Detailed GPU</h4>
+                        <p>Name, Memory, Usage, Vendor, Driver, Temperature, CoreCount, PrimaryName, PrimaryVRAM,
+                            PrimaryFreq.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            08</span>
-                        <h4>Display Info</h4>
-                        <p>Monitor configuration: native vs current resolution, DSR, aspect ratio, scale.</p>
+                        <span class="module-num detail">DETAIL · 08</span>
+                        <h4>Detailed Display</h4>
+                        <p>Index, Name, CurrentRes, RefreshRate, NativeRes, AspectRatio, Scaling, Upscale, DSRStatus,
+                            DSRType.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            09</span>
-                        <h4>BIOS / Motherboard</h4>
-                        <p>Firmware and hardware identity — BIOS vendor, version, date, and board model.</p>
+                        <span class="module-num detail">DETAIL · 09</span>
+                        <h4>BIOS &amp; Motherboard</h4>
+                        <p>BiosVendor, BiosVersion, BiosDate, MotherboardModel, MotherboardManufacturer.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            10</span>
-                        <h4>User Info</h4>
-                        <p>User account details: username, computer name, and domain name.</p>
+                        <span class="module-num detail">DETAIL · 10</span>
+                        <h4>Detailed User</h4>
+                        <p>Username, ComputerName, and Domain identity.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            11</span>
-                        <h4>Performance Info</h4>
-                        <p>System performance metrics: CPU/GPU/RAM/Disk percentages and full uptime.</p>
+                        <span class="module-num detail">DETAIL · 11</span>
+                        <h4>Detailed Performance</h4>
+                        <p>Uptime, CPUUsage, RAMUsage, DiskUsage, GPUUsage metrics.</p>
                     </div>
                     <div class="module-card" data-group="detail">
-                        <span class="module-num" style="color:var(--green);background:rgba(0,255,136,0.08)">DETAIL ·
-                            12</span>
+                        <span class="module-num detail">DETAIL · 12</span>
                         <h4>Audio &amp; Power</h4>
-                        <p>All audio input/output devices plus battery percent, charging status, and type.</p>
+                        <p>OutputDevices, InputDevices, PowerStatus, BatteryPercent, ChargingStatus.</p>
+                    </div>
+
+                    <!-- 27 C++ Classes -->
+                    <div class="classes-panel" data-group="classes">
+                        <div class="classes-grid">
+                            <code>AsciiArt.cpp</code><code>ConfigManager.cpp</code><code>LivePrinter.cpp</code>
+                            <code>OSInfo.cpp</code><code>CPUInfo.cpp</code><code>MemoryInfo.cpp</code>
+                            <code>GPUInfo.cpp</code><code>DetailedGPUInfo.cpp</code><code>StorageInfo.cpp</code>
+                            <code>NetworkInfo.cpp</code><code>UserInfo.cpp</code><code>PerformanceInfo.cpp</code>
+                            <code>DisplayInfo.cpp</code><code>ExtraInfo.cpp</code><code>SystemInfo.cpp</code>
+                            <code>CompactAudio.cpp</code><code>CompactOS.cpp</code><code>CompactCPU.cpp</code>
+                            <code>CompactMemory.cpp</code><code>CompactSystem.cpp</code><code>CompactGPU.cpp</code>
+                            <code>CompactPerformance.cpp</code><code>CompactUser.cpp</code><code>CompactNetwork.cpp</code>
+                            <code>DiskInfo.cpp</code><code>TimeInfo.cpp</code><code>CompactScreen</code>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ================================================================
-     ARCHITECTURE STATS
-================================================================ -->
-        <section class="section">
+             INSTALLATION & UPDATING (v1.8)
+        ================================================================ -->
+        <section class="section" id="install" tabindex="-1">
             <div class="container">
-                <div class="section-header reveal" style="text-align:center">
-                    <div class="section-tag">Architecture</div>
-                    <h2 class="section-title">The numbers <span class="grad">behind the binary.</span></h2>
+                <div class="section-header reveal">
+                    <div class="section-tag">Installation &amp; Updating</div>
+                    <h2 class="section-title">Install via <span class="grad">winget</span> or Setup.exe</h2>
+                    <p class="section-desc">Windows 10 or 11 (64-bit). For image, GIF, and video rendering, use a
+                        Sixel-capable terminal such as Windows Terminal 1.22 or newer.</p>
                 </div>
 
-                <div class="arch-grid">
-                    <div class="arch-card reveal" style="transition-delay:0s">
-                        <div class="arch-num grad" data-target="34" id="arch0">0</div>
-                        <div class="arch-label">Classes</div>
+                <div class="install-steps reveal">
+                    <div class="install-step">
+                        <div class="step-num">1</div>
+                        <h3>Install BinaryFetch</h3>
+                        <p>Run <code>winget install BinaryFetch</code> in PowerShell or download
+                            <code>BinaryFetch-v1.8-Setup.exe</code>.
+                        </p>
                     </div>
-                    <div class="arch-card reveal" style="transition-delay:0.08s">
-                        <div class="arch-num" style="color:var(--green)" data-target="158" id="arch1">0</div>
-                        <div class="arch-label">Functions</div>
+                    <div class="install-step">
+                        <div class="step-num">2</div>
+                        <h3>Open a New Terminal</h3>
+                        <p>Open Windows Terminal 1.22+ and execute <code>binaryfetch</code> to initialize your default
+                            files.</p>
                     </div>
-                    <div class="arch-card reveal" style="transition-delay:0.16s">
-                        <div class="arch-num" style="color:var(--purple)" data-target="21" id="arch2">0</div>
-                        <div class="arch-label">Objects</div>
+                    <div class="install-step">
+                        <div class="step-num">3</div>
+                        <h3>Customize &amp; Back Up</h3>
+                        <p>Edit <code>BinaryFetch_Config.jsonc</code> and <code>BinaryArt.txt</code> in
+                            <code>C:\Users\Public\BinaryFetch\</code>.
+                        </p>
                     </div>
-                    <div class="arch-card reveal" style="transition-delay:0.24s">
-                        <div class="arch-num" style="color:var(--orange)" data-target="8" id="arch3">0</div>
-                        <div class="arch-label">Structures</div>
+                </div>
+
+                <div class="install-code-block reveal" style="transition-delay:0.15s">
+                    <div class="code-bar">
+                        <span class="code-dot r"></span>
+                        <span class="code-dot a"></span>
+                        <span class="code-dot g"></span>
+                        <span class="code-label">Windows Terminal — Install &amp; Run</span>
                     </div>
-                    <div class="arch-card reveal" style="transition-delay:0.32s">
-                        <div class="arch-num" style="color:var(--cyan)" data-target="5" id="arch4">0</div>
-                        <div class="arch-label">Lambda Helpers</div>
-                    </div>
+                    <pre class="code-body"><span class="cmt"># Quick install with winget</span>
+<span class="fn">winget</span> install BinaryFetch
+
+<span class="cmt"># Open a new terminal window and run:</span>
+<span class="fn">binaryfetch</span>
+
+<span class="cmt"># Generated files (deleted &amp; recreated cleanly on v1.8 update):</span>
+<span class="pth">C:\Users\Public\BinaryFetch\BinaryFetch_Config.jsonc</span>
+<span class="pth">C:\Users\Public\BinaryFetch\BinaryArt.txt</span></pre>
+                </div>
+
+                <div class="update-warning reveal" style="transition-delay:0.25s">
+                    <strong>⚠ Updating to v1.8:</strong> The v1.8 installer automatically removes the previous
+                    <code>C:\Users\Public\BinaryFetch</code> folder to prevent outdated configuration conflicts, then
+                    recreates fresh defaults on first launch. Back up your customized
+                    <code>BinaryFetch_Config.jsonc</code>
+                    and <code>BinaryArt.txt</code> before installing.
                 </div>
             </div>
         </section>
 
         <!-- ================================================================
-     FAQ
-================================================================ -->
-        <section class="section" id="faq" style="background:rgba(0,0,0,0.2)">
+             FAQ
+        ================================================================ -->
+        <section class="section" id="faq" tabindex="-1" style="background:rgba(0,0,0,0.2)">
             <div class="container">
                 <div class="section-header reveal" style="text-align:center">
                     <div class="section-tag">FAQ</div>
@@ -808,70 +1126,71 @@
 
                 <div class="faq-list reveal" style="transition-delay:0.1s">
                     <div class="faq-item">
-                        <button class="faq-trigger" id="faq1-btn" aria-expanded="false" aria-controls="faq1-body">
-                            Will BinaryFetch ever crash due to missing files?
+                        <button type="button" class="faq-trigger" id="faq1-btn" aria-expanded="false"
+                            aria-controls="faq1-body">
+                            What happens if I delete my config or ASCII art file?
                             <span class="faq-arrow" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-body" id="faq1-body" role="region" aria-labelledby="faq1-btn">
-                            <div class="faq-body-inner">No. BinaryFetch's self-healing system automatically recreates
-                                any missing files — the ASCII art file, the JSON config, or the containing directory.
-                                The program is engineered to always succeed on first run and every run after, regardless
-                                of what the user deletes. The only exception is manually broken JSON syntax.</div>
+                            <div class="faq-body-inner">If neither <code>BinaryFetch_Config.jsonc</code> nor legacy
+                                <code>BinaryFetch_Config.json</code> exists (for example, if you delete
+                                <code>C:\Users\Public\BinaryFetch</code>), BinaryFetch extracts its embedded default
+                                <code>.jsonc</code> and <code>BinaryArt.txt</code> on the next launch. Existing config
+                                files are never overwritten.
+                            </div>
                         </div>
                     </div>
                     <div class="faq-item">
-                        <button class="faq-trigger" id="faq2-btn" aria-expanded="false" aria-controls="faq2-body">
-                            Does BinaryFetch run in the background or collect data?
+                        <button type="button" class="faq-trigger" id="faq2-btn" aria-expanded="false"
+                            aria-controls="faq2-body">
+                            What about the Linux version of BinaryFetch?
                             <span class="faq-arrow" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-body" id="faq2-body" role="region" aria-labelledby="faq2-btn">
-                            <div class="faq-body-inner">No. BinaryFetch is a pure CLI tool — it runs once when you
-                                invoke it and exits completely when it finishes. It does not install any services, does
-                                not run in the background, and does not collect, transmit, or store any user data. All
-                                information it reads stays on your machine.</div>
+                            <div class="faq-body-inner">It is under development. Note that image, GIF, and video
+                                rendering are currently Windows-only. The Linux build supports ASCII art only, with
+                                Linux media rendering planned for a future release.</div>
                         </div>
                     </div>
                     <div class="faq-item">
-                        <button class="faq-trigger" id="faq3-btn" aria-expanded="false" aria-controls="faq3-body">
-                            Is there a Linux or macOS version?
+                        <button type="button" class="faq-trigger" id="faq3-btn" aria-expanded="false"
+                            aria-controls="faq3-body">
+                            Does BinaryFetch collect user data or run in the background?
                             <span class="faq-arrow" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-body" id="faq3-body" role="region" aria-labelledby="faq3-btn">
-                            <div class="faq-body-inner">BinaryFetch is currently Windows-only. The hardware detection
-                                layer uses Windows-specific APIs (WMI, WinAPI) which do not have direct cross-platform
-                                equivalents. There is no current development plan for a Linux or macOS port, though the
-                                modular architecture is designed to be adaptable.</div>
+                            <div class="faq-body-inner">No. BinaryFetch does not collect or share any user data, and it
+                                does not run in the background. It is a pure CLI tool that runs only when you execute it
+                                in the terminal (press <code>Ctrl + C</code> to exit live GIF or video playback).</div>
                         </div>
                     </div>
                     <div class="faq-item">
-                        <button class="faq-trigger" id="faq4-btn" aria-expanded="false" aria-controls="faq4-body">
-                            How do I customize the ASCII art?
+                        <button type="button" class="faq-trigger" id="faq4-btn" aria-expanded="false"
+                            aria-controls="faq4-body">
+                            Why don't images, GIFs, or videos show up in older terminals?
                             <span class="faq-arrow" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-body" id="faq4-body" role="region" aria-labelledby="faq4-btn">
-                            <div class="faq-body-inner">Open <code
-                                    style="color:var(--cyan);font-family:var(--mono)">C:\Users\Public\BinaryFetch\BinaryArt.txt</code>
-                                in any text editor. Paste in any ASCII or Braille block art. Prefix lines or sections
-                                with <code style="color:var(--cyan);font-family:var(--mono)">$1</code> through <code
-                                    style="color:var(--cyan);font-family:var(--mono)">$14</code> to apply ANSI colors.
-                                Use <code style="color:var(--cyan);font-family:var(--mono)">$15</code> to reset. Save
-                                and re-run BinaryFetch. That's it.</div>
+                            <div class="faq-body-inner">Image, GIF, and video rendering require a terminal with
+                                <strong>Sixel</strong> support, such as <strong>Windows Terminal 1.22 or newer</strong>.
+                                Also make sure Windows paths inside <code>BinaryFetch_Config.jsonc</code> use double
+                                backslashes (<code>G:\\screenshot\\sky.jpg</code>) or forward slashes
+                                (<code>G:/screenshot/sky.jpg</code>).
+                            </div>
                         </div>
                     </div>
                     <div class="faq-item">
-                        <button class="faq-trigger" id="faq5-btn" aria-expanded="false" aria-controls="faq5-body">
-                            How do I disable specific modules?
+                        <button type="button" class="faq-trigger" id="faq5-btn" aria-expanded="false"
+                            aria-controls="faq5-body">
+                            How do I disable or reorder modules without losing settings?
                             <span class="faq-arrow" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-body" id="faq5-body" role="region" aria-labelledby="faq5-btn">
-                            <div class="faq-body-inner">Open <code
-                                    style="color:var(--cyan);font-family:var(--mono)">BinaryFetch_Config.json</code> and
-                                set any module's <code
-                                    style="color:var(--green);font-family:var(--mono)">"enabled"</code> property to
-                                <code style="color:var(--orange);font-family:var(--mono)">false</code>. The module will
-                                be completely skipped on the next run. You can also toggle individual sub-sections and
-                                configure per-element colors within the same file — over 300 individual settings are
-                                available.</div>
+                            <div class="faq-body-inner">In <code>BinaryFetch_Config.jsonc</code>, reorder entries inside
+                                the top-level <code>section_order</code> array or comment an entry out with
+                                <code>//</code> (keeping commas valid). You can also set any section's
+                                <code>"enabled"</code> key to <code>false</code>.
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -879,21 +1198,21 @@
         </section>
 
         <!-- ================================================================
-     DOWNLOAD CTA
-================================================================ -->
-        <section class="section cta-section" id="download">
+             DOWNLOAD CTA
+        ================================================================ -->
+        <section class="section cta-section" id="download" tabindex="-1">
             <div class="container">
                 <div class="reveal">
                     <h2 class="section-title">Ready to <span class="grad">fetch?</span></h2>
-                    <p>Free forever. No install. No telemetry. Just run the binary and see your system like never
-                        before.</p>
-                    <a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases/tag/v1.3" class="download-big"
-                        id="ctaDownloadBtn">
+                    <p>Free forever. No telemetry. No background service. Run <code>winget install BinaryFetch</code> or
+                        grab the v1.8 installer.</p>
+                    <a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases" target="_blank" rel="noopener"
+                        class="download-big" id="ctaDownloadBtn">
                         <span class="dl-icon">⬇</span>
-                        Download BinaryFetch v1.3
+                        Download BinaryFetch v1.8
                     </a>
                     <p class="cta-meta">
-                        Windows 10/11 · x64 · ~2.4 MB ·
+                        Windows 10/11 (64-bit) · Windows Terminal 1.22+ for Sixel ·
                         <a href="https://github.com/BinaryFetch-CLI/BinaryFetch" target="_blank" rel="noopener">View
                             source on GitHub</a>
                     </p>
@@ -902,21 +1221,20 @@
         </section>
 
         <!-- ================================================================
-     FOOTER
-================================================================ -->
+             FOOTER
+        ================================================================ -->
         <footer>
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="index.html" class="nav-logo"
-                        style="display:inline-block;margin-bottom:0.2rem">BinaryFetch</a>
+                    <a href="#home" class="nav-logo" style="display:inline-block;margin-bottom:0.2rem">BinaryFetch</a>
                     <p>An advanced Windows system information fetcher written in C++. Free forever, open-source, built
                         by the community.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Navigation</h4>
-                    <a href="#features">Features</a>
-                    <a href="#preview">Preview</a>
-                    <a href="#install">Install</a>
+                    <h4>Explore</h4>
+                    <a href="#studio">Live Studio</a>
+                    <a href="#features">Highlights</a>
+                    <a href="#customization">Reference</a>
                     <a href="#modules">Modules</a>
                     <a href="#faq">FAQ</a>
                 </div>
@@ -928,19 +1246,17 @@
                         Releases</a>
                     <a href="https://github.com/BinaryFetch-CLI/BinaryFetch/issues" target="_blank"
                         rel="noopener">Report Issues</a>
-                    <a href="contributors.html">Contributors</a>
                 </div>
                 <div class="footer-col">
-                    <h4>Download</h4>
-                    <a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases/tag/v1.3" target="_blank"
-                        rel="noopener">Latest Release (v1.3)</a>
+                    <h4>Install</h4>
+                    <a href="#install">Quick Setup (v1.8)</a>
                     <a href="https://github.com/BinaryFetch-CLI/BinaryFetch/releases" target="_blank"
-                        rel="noopener">Release History</a>
+                        rel="noopener">BinaryFetch-v1.8-Setup.exe</a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>© 2025 BinaryFetch · MIT License</span>
-                <span>Built with ❤️ by <a href="https://github.com/InterCentury" target="_blank"
+                <span>© 2026 BinaryFetch · Open Source</span>
+                <span>Built by <a href="https://github.com/InterCentury" target="_blank"
                         rel="noopener">InterCentury</a></span>
             </div>
         </footer>
